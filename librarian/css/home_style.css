@@ -4,54 +4,57 @@ html {
 
 body {
   font-family: "Open Sans", sans-serif;
+  background-color: #f4f7f6;
+  color: #4a4a4a;
 }
 
 #allTheThings {
   width: 90%;
   max-width: 600px;
-  margin: 4em auto;
-  font-size: 1.3rem;
-  color: #94aab0;
-  margin-bottom: 10px;
-  display: block;
+  margin: 5em auto;
+  padding: 2em;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-size: 1.4rem;
+  color: #4a4a4a;
 }
 
 #allTheThings input[type="button"] {
   width: 100%;
   border: none;
-  border-radius: 30px;
-  background: #428594;
-  /* border-radius: 0.25em; */
-  padding: 16px 20px;
-  margin-bottom: 20px;
+  border-radius: 25px;
+  background: #5a9eac;
+  padding: 14px 20px;
+  margin-bottom: 18px;
   color: #ffffff;
   font-weight: bold;
-  font-family: "Open Sans", sans-serif;
   font-size: 1.6rem;
-  float: right;
   cursor: pointer;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  -ms-appearance: none;
-  -o-appearance: none;
-  appearance: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#allTheThings input[type="button"]:hover {
+  background: #4a8d99;
 }
 
 #allTheThings input[type="button"]:focus {
   outline: none;
-  background: #2b3e51;
+  background: #3b7180;
 }
 
 #allTheThings input[type="button"]:active {
-  -webkit-transform: scale(0.9);
-  -moz-transform: scale(0.9);
-  -ms-transform: scale(0.9);
-  -o-transform: scale(0.9);
-  transform: scale(0.9);
+  transform: scale(0.95);
 }
 
 a {
   text-decoration: none;
 }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
