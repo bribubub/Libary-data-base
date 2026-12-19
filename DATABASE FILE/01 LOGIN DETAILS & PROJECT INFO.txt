@@ -1,7 +1,6 @@
 **Database Name: librarygh**
 
-**Developed by Adnan Ansari**
-
+**Developed by Rafi Nurfadhil Putra and Jonathan effendi
 **Recommended PHP Version 5.6.3**
 
 

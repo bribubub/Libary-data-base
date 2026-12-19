@@ -7,8 +7,9 @@
 
 <html>
 	<head>
-		<title>LMS</title>
+		<title>LMS — Pending Book Requests</title>
 		<link rel="stylesheet" type="text/css" href="../css/global_styles.css">
+		<link rel="stylesheet" type="text/css" href="../css/form_styles.css">
 		<link rel="stylesheet" type="text/css" href="../css/custom_checkbox_style.css">
 		<link rel="stylesheet" type="text/css" href="css/pending_book_requests_style.css">
 	</head>
@@ -107,47 +108,61 @@
 					$feedback = error_without_field("No request selected");
 			}
 
-			$query = $con->prepare("SELECT * FROM pending_book_requests;");
+			$query = $con->prepare("SELECT P.request_id, P.member, P.book_isbn, P.time, B.title, B.copies FROM pending_book_requests P LEFT JOIN book B ON P.book_isbn = B.isbn ORDER BY P.time ASC;");
 			$query->execute();
 			$result = $query->get_result();
 			$rows = mysqli_num_rows($result);
 			if($rows == 0)
 			{
-				echo "<div class='cd-form'><div class='error-message' id='error-message'><p id='error'></p></div></div>";
-				echo "<h2 align='center'>No requests pending</h2>";
+				echo "<div class='cd-form'>
+						<div class='error-message' id='error-message'><p id='error'></p></div>
+						<div style='text-align:center; padding: 2.4rem 1rem;'>
+							<h2 style='margin:0 0 0.6rem 0; color:#0f172a;'>No Pending Book Requests</h2>
+							<p style='margin:0; color:#64748b;'>All member borrow requests have been processed.</p>
+						</div>
+					</div>";
 			}
 			else
 			{
 				echo "<form class='cd-form' method='POST' action='#'>";
-				echo "<center><legend>Pending book requests</legend></center>";
+				echo "<legend>Pending Book Requests</legend>";
 				echo "<div class='error-message' id='error-message'>
 						<p id='error'></p>
 					</div>";
 				echo "<table width='100%' cellpadding=10 cellspacing=10>
-						<tr>
-							<th></th>
-							<th>Username<hr></th>
-							<th>Book<hr></th>
-							<th>Time<hr></th>
-						</tr>";
+						<thead><tr>
+							<th style='width:48px;'></th>
+							<th>Member<hr></th>
+							<th>Book Title<hr></th>
+							<th>ISBN<hr></th>
+							<th>Requested At<hr></th>
+						</tr></thead><tbody>";
 				for($i=0; $i<$rows; $i++)
 				{
-					$row = mysqli_fetch_array($result);
+					$row = mysqli_fetch_assoc($result);
+					$reqId = (int)$row['request_id'];
+					$member = htmlspecialchars($row['member']);
+					$isbn = htmlspecialchars($row['book_isbn']);
+					$title = htmlspecialchars($row['title'] ?: 'Unknown Title');
+					$time = htmlspecialchars($row['time']);
+
 					echo "<tr>";
 					echo "<td>
 							<label class='control control--checkbox'>
-								<input type='checkbox' name='cb_".$i."' value='".$row[0]."' />
+								<input type='checkbox' name='cb_".$i."' value='".$reqId."' />
 								<div class='control__indicator'></div>
 							</label>
 						</td>";
-					for($j=1; $j<4; $j++)
-						echo "<td>".$row[$j]."</td>";
+					echo "<td><strong>".$member."</strong></td>";
+					echo "<td>".$title."</td>";
+					echo "<td><span class='isbn-code'>".$isbn."</span></td>";
+					echo "<td style='color:#64748b;'>".$time."</td>";
 					echo "</tr>";
 				}
-				echo "</table>";
-				echo "<br /><br /><div style='float: right;'>";
-				echo "<input type='submit' value='Reject Request' name='l_reject' />&nbsp;&nbsp;&nbsp;&nbsp;";
-				echo "<input type='submit' value='Allow' name='l_grant'/>";
+				echo "</tbody></table>";
+				echo "<div style='display:flex; justify-content:flex-end; gap:1.2rem; margin-top:2.4rem;'>";
+				echo "<input type='submit' value='Reject Selected' name='l_reject' />";
+				echo "<input type='submit' value='Approve &amp; Issue' name='l_grant'/>";
 				echo "</div>";
 				echo "</form>";
 			}

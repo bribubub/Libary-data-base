@@ -7,8 +7,9 @@
 
 <html>
 	<head>
-		<title>LMS</title>
+		<title>LMS — Pending Registrations</title>
 		<link rel="stylesheet" type="text/css" href="../css/global_styles.css">
+		<link rel="stylesheet" type="text/css" href="../css/form_styles.css">
 		<link rel="stylesheet" type="text/css" href="../css/custom_checkbox_style.css">
 		<link rel="stylesheet" type="text/css" href="css/pending_registrations_style.css">
 	</head>
@@ -89,45 +90,54 @@
 			$rows = mysqli_num_rows($result);
 			if($rows == 0)
 			{
-				echo "<div class='cd-form'><div class='error-message' id='error-message'><p id='error'></p></div></div>";
-				echo "<h2 align='center'>None at the moment!</h2>";
+				echo "<div class='cd-form'>
+						<div class='error-message' id='error-message'><p id='error'></p></div>
+						<div style='text-align:center; padding: 2.4rem 1rem;'>
+							<h2 style='margin:0 0 0.6rem 0; color:#0f172a;'>No Pending Membership Registrations</h2>
+							<p style='margin:0; color:#64748b;'>There are no new member signups awaiting verification right now.</p>
+						</div>
+					</div>";
 			}
 			else
 			{
 				echo "<form class='cd-form' method='POST' action='#'>";
-				echo "<center><legend>Pending Membership Registration</legend></center>";
+				echo "<legend>Pending Membership Registrations</legend>";
 				echo "<div class='error-message' id='error-message'>
 						<p id='error'></p>
 					</div>";
 				echo "<table width='100%' cellpadding=10 cellspacing=10>
-						<tr>
-							<th></th>
+						<thead><tr>
+							<th style='width:48px;'></th>
 							<th>Username<hr></th>
-							<th>Name<hr></th>
-							<th>Email<hr></th>
-							<th>Balance<hr></th>
-						</tr>";
+							<th>Full Name<hr></th>
+							<th>Email Address<hr></th>
+							<th>Initial Deposit<hr></th>
+						</tr></thead><tbody>";
 				for($i=0; $i<$rows; $i++)
 				{
 					$row = mysqli_fetch_array($result);
+					$user = htmlspecialchars($row[0]);
+					$name = htmlspecialchars($row[1]);
+					$email = htmlspecialchars($row[2]);
+					$bal = (int)$row[3];
+
 					echo "<tr>";
 					echo "<td>
 							<label class='control control--checkbox'>
-								<input type='checkbox' name='cb_".$i."' value='".$row[0]."' />
+								<input type='checkbox' name='cb_".$i."' value='".$user."' />
 								<div class='control__indicator'></div>
 							</label>
 						</td>";
-					$j;
-					for($j=0; $j<3; $j++)
-						echo "<td>".$row[$j]."</td>";
-					echo "<td>Rs.".$row[$j]."</td>";
+					echo "<td><strong>".$user."</strong></td>";
+					echo "<td>".$name."</td>";
+					echo "<td style='color:#475569;'>".$email."</td>";
+					echo "<td><span class='badge badge-success'>Rs. ".number_format($bal)."</span></td>";
 					echo "</tr>";
 				}
-				echo "</table><br /><br />";
-				echo "<div style='float: right;'>";
-				
-				echo "<input type='submit' value='Confirm Verification' name='l_confirm' />&nbsp;&nbsp;&nbsp;";
+				echo "</tbody></table>";
+				echo "<div style='display:flex; justify-content:flex-end; gap:1.2rem; margin-top:2.4rem;'>";
 				echo "<input type='submit' value='Reject' name='l_delete' />";
+				echo "<input type='submit' value='Confirm Verification' name='l_confirm' />";
 				echo "</div>";
 				echo "</form>";
 			}

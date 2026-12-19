@@ -6,14 +6,15 @@
 
 <html>
 	<head>
-		<title>LMS</title>
+		<title>LMS — Member Registration</title>
 		<link rel="stylesheet" type="text/css" href="../css/global_styles.css">
 		<link rel="stylesheet" type="text/css" href="../css/form_styles.css">
 		<link rel="stylesheet" href="css/register_style.css">
 	</head>
 	<body>
 		<form class="cd-form" method="POST" action="#">
-			<center><legend>Member Registration</legend><p>Please fillup the form below:</p></center>
+			<legend>Create Member Account</legend>
+			<p style="margin:-1rem 0 2rem 0; color:#64748b; font-size:1.4rem;">Fill out the form below. New memberships require a minimum deposit of Rs. 500 and librarian approval.</p>
 			
 				<div class="error-message" id="error-message">
 					<p id="error"></p>
@@ -24,24 +25,26 @@
 				</div>
 
 				<div class="icon">
-					<input class="m-email" type="email" name="m_email" id="m_email" placeholder="Email" required />
+					<input class="m-email" type="email" name="m_email" id="m_email" placeholder="Email Address" required />
 				</div>
 				
 				<div class="icon">
-					<input class="m-user" type="text" name="m_user" id="m_user" placeholder="Username" required />
+					<input class="m-user" type="text" name="m_user" id="m_user" placeholder="Choose a Username" required />
 				</div>
 				
 				<div class="icon">
 					<input class="m-pass" type="password" name="m_pass" placeholder="Password" required />
 				</div>
 			
-				
 				<div class="icon">
-					<input class="m-balance" type="number" name="m_balance" id="m_balance" placeholder="Initial Balance" required />
+					<input class="m-balance" type="number" name="m_balance" id="m_balance" min="500" placeholder="Initial Balance (Min. Rs. 500)" required />
 				</div>
 				
-				<br />
-				<input type="submit" name="m_register" value="Submit" />
+				<input type="submit" name="m_register" value="Submit Registration" style="width:100%;" />
+
+				<div style="text-align:center; margin-top:2rem; padding-top:1.6rem; border-top:1px solid #e2e8f0; font-size:1.4rem;">
+					<a href="index.php" style="color:#64748b; font-weight:500;">&larr; Already registered? Sign In</a>
+				</div>
 		</form>
 	</body>
 	
@@ -71,7 +74,7 @@
 						$m_balance = (int)$_POST['m_balance'];
 						$query->bind_param("ssssi", $_POST['m_user'], $m_pass_hash, $_POST['m_name'], $_POST['m_email'], $m_balance);
 						if($query->execute())
-							echo success("Details submitted, soon you'll will be notified after verifications!");
+							echo success("Details submitted! You will be notified once a librarian verifies your membership.");
 						else
 							echo error_without_field("Couldn\'t record details. Please try again later");
 					}

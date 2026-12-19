@@ -29,34 +29,34 @@
 
 <html>
 	<head>
-		<title>LMS</title>
+		<title>LMS — Librarian Login</title>
 		<link rel="stylesheet" type="text/css" href="../css/global_styles.css">
 		<link rel="stylesheet" type="text/css" href="../css/form_styles.css">
 		<link rel="stylesheet" type="text/css" href="css/index_style.css">
 	</head>
 	<body>
 		<form class="cd-form" method="POST" action="#">
-		
-		<center><legend>Librarian Login</legend></center>
+			<legend>Librarian Sign In</legend>
+			<p style="margin:-1rem 0 2rem 0; color:#64748b; font-size:1.4rem;">Enter your staff credentials to access the management dashboard.</p>
 
 			<div class="error-message" id="error-message">
 				<p id="error"></p>
 			</div>
 			
 			<div class="icon">
-				<input class="l-user" type="text" name="l_user" placeholder="Username" required />
+				<input class="l-user" type="text" name="l_user" placeholder="Librarian Username" required />
 			</div>
 			
 			<div class="icon">
 				<input class="l-pass" type="password" name="l_pass" placeholder="Password" required />
 			</div>
 			
-			<input type="submit" value="Login" name="l_login"/>
+			<input type="submit" value="Sign In to Dashboard" name="l_login" style="width:100%;" />
 
-			
-			
+			<div style="text-align:center; margin-top:2rem; padding-top:1.6rem; border-top:1px solid #e2e8f0;">
+				<a href="../index.php" style="color:#64748b; font-weight:500; font-size:1.4rem;">&larr; Back to Portal Selection</a>
+			</div>
 		</form>
-		<p align="center"><a href="../index.php" style="text-decoration:none;">Go Back</a>
 		<?php if($login_error) echo $login_error; ?>
 	</body>
 </html>

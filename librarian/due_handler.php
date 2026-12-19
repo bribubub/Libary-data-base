@@ -6,15 +6,15 @@
 
 <html>
 	<head>
-		<title>LMS</title>
+		<title>LMS — Today's Reminders</title>
 		<link rel="stylesheet" type="text/css" href="../css/global_styles.css" />
 	</head>
 	<body>
-	
+	<div class="empty-state-card">
 	<?php
 		$query = "CALL generate_due_list();";
 		$result = mysqli_query($con, $query);
-		$rows = mysqli_num_rows($result);
+		$rows = $result ? mysqli_num_rows($result) : 0;
 		
 		if($rows > 0)
 		{
@@ -46,12 +46,22 @@
 			}
 			
 			if($successfulEmails > 0)
-				echo "<h2 align='center'>Successfully notified ".$successfulEmails." members</h2>";
+			{
+				echo "<h2>Successfully Notified ".$successfulEmails." Members</h2>";
+				echo "<p>Overdue reminder emails have been dispatched and logged for today.</p>";
+			}
 			else
-				echo "ERROR: Couldn't notify any member.";
+			{
+				echo "<h2>Reminder Dispatch Failed</h2>";
+				echo "<p>Found ".$rows." overdue record(s), but the local mail server could not send emails.</p>";
+			}
 		}
 		else
-			echo "<h2 align='center'>No Pending Reminders</h2>";
+		{
+			echo "<h2>No Pending Reminders for Today</h2>";
+			echo "<p>All borrowed books are either within their due dates or have already been reminded.</p>";
+		}
 	?>
+	</div>
 	</body>
 </html>
